@@ -7,7 +7,7 @@
 
 **DocumentPro** is a production-grade **Multi-Agent Self-Healing RAG Document Intelligence Platform** built for legal, compliance, and financial teams. It orchestrates **6 specialized AI agents**, **Hybrid Dense + BM25 + MMR retrieval**, and a **5-layer Hallucination Detection & Self-Correction pipeline** to audit enterprise contracts with **0.924 F1-score**, **95.8% hallucination detection**, and **sub-50ms retrieval latency**.
 
-> **Live Demo:** Deployed on Vercel (`https://documentpro-eight.vercel.app/`)
+> **Live Demo:** [documentpro-eight.vercel.app](https://documentpro-eight.vercel.app/)
 
 ---
 
