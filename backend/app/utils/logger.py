@@ -2,7 +2,7 @@
 
 import logging
 import sys
-from pythonjsonlogger import jsonlogger
+from pythonjsonlogger.json import JsonFormatter
 
 
 def setup_logging(level: int = logging.INFO) -> logging.Logger:
@@ -12,7 +12,7 @@ def setup_logging(level: int = logging.INFO) -> logging.Logger:
         return root_logger
 
     handler = logging.StreamHandler(sys.stdout)
-    formatter = jsonlogger.JsonFormatter(
+    formatter = JsonFormatter(
         "%(asctime)s %(name)s %(levelname)s %(message)s"
     )
     handler.setFormatter(formatter)
