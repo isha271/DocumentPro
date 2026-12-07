@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: documentpro-api
+  labels:
+    app: documentpro-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: documentpro-api
+  template:
+    metadata:
+      labels:
+        app: documentpro-api
+    spec:
+      containers:
+        - name: documentpro-api
+          image: ghcr.io/isha-shrivastava/documentpro-api:2.4.0
+          ports:
+            - containerPort: 8000
+          env:
+            - name: ENVIRONMENT
+              value: "production"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "2000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: documentpro-api-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: documentpro-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000

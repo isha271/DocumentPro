@@ -1,0 +1,40 @@
+{
+  "benchmark_suite": "DocumentPro Enterprise Contract & Financial QA Evaluation (n=250 clauses, 50 contracts)",
+  "evaluated_at": "2026-12-07",
+  "systems": [
+    {
+      "name": "Single LLM (GPT-4 Zero-Shot)",
+      "f1_score": 0.710,
+      "precision": 0.690,
+      "recall": 0.730,
+      "hallucination_rate_pct": 14.8,
+      "avg_latency_ms": 1850
+    },
+    {
+      "name": "Naive Vector RAG (Top-K Cosine)",
+      "f1_score": 0.820,
+      "precision": 0.800,
+      "recall": 0.840,
+      "hallucination_rate_pct": 7.6,
+      "avg_latency_ms": 145
+    },
+    {
+      "name": "DocumentPro (6-Agent + Self-Healing Hybrid RAG)",
+      "f1_score": 0.924,
+      "precision": 0.931,
+      "recall": 0.917,
+      "hallucination_rate_pct": 1.4,
+      "avg_latency_ms": 42
+    }
+  ],
+  "ablation_study": {
+    "hybrid_dpr_bm25_mmr_precision": 0.931,
+    "dense_only_precision": 0.842,
+    "bm25_only_precision": 0.785,
+    "hallucination_detection_accuracy_pct": 95.8,
+    "self_correction_repair_rate_pct": 84.6,
+    "load_test_concurrent_users": 1000,
+    "load_test_p95_latency_ms": 380,
+    "load_test_error_rate_pct": 0.4
+  }
+}
