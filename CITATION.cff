@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use DocumentPro in your work or research, please cite it as below."
+title: "DocumentPro: Multi-Agent Self-Healing RAG Platform for Enterprise Document Intelligence"
+version: 2.4.0
+date-released: 2026-12-07
+url: "https://github.com/isha271/DocumentPro"
+authors:
+  - family-names: "Shrivastava"
+    given-names: "Isha"
